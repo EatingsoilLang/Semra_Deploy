@@ -4,6 +4,12 @@
 
 提供自然语言查询、智能关联发现与跨数据源分析，通过容器镜像交付，不绑定特定操作系统或容器品牌。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
 
+## 镜像如何匹配电脑
+
+镜像区分容器操作系统和CPU架构。本次发布Linux容器的AMD64、ARM64两套镜像；Windows/macOS由兼容容器工具提供Linux运行环境，不需要分别编译三个宿主机操作系统安装包。
+
+安装器读取容器引擎报告的架构：Apple芯片Mac通常使用ARM64，Intel Mac及普通Intel/AMD Windows电脑通常使用AMD64；Linux服务器按实际CPU选择。Windows需要Linux容器后端，而不是Windows容器模式。具体容器工具本身仍有宿主系统版本要求。
+
 ## 核心能力
 
 | 能力 | 说明 |
@@ -45,7 +51,7 @@ sh ./install.sh
 - [Podman load 官方说明](https://docs.podman.io/en/v5.6.2/markdown/podman-load.1.html)：可导入 Docker archive 或 OCI archive。
 - [nerdctl 官方说明](https://github.com/containerd/nerdctl)：支持镜像归档导入及 Compose 工作流。
 
-替换运行时时，需按 `compose.yaml` 保持服务DNS、持久化卷、环境变量、健康检查及迁移顺序；Web镜像的Nginx目前使用Docker DNS地址 `127.0.0.11`，其他DNS环境需要覆盖对应Nginx配置，不能只把命令中的docker替换掉；Kubernetes等编排环境需转换相应部署清单。当前 `install.sh`、`install.ps1` 使用 Docker CLI / Compose，一键脚本不会自动切换其他运行时。Colima、OrbStack等如果提供兼容的Docker CLI环境，可按该环境实际能力使用，但尚未纳入本轮实测。
+替换运行时时，需按 `compose.yaml` 保持服务DNS、持久化卷、环境变量、健康检查及迁移顺序；Web启动入口从容器的 `/etc/resolv.conf` 选择DNS，也可通过 `SEMRA_DNS_RESOLVER` 指定；仍需验证具体运行时的编排与权限行为，不能只把命令中的docker替换掉；Kubernetes等编排环境需转换相应部署清单。当前 `install.sh`、`install.ps1` 使用 Docker CLI / Compose，一键脚本不会自动切换其他运行时。Colima、OrbStack等如果提供兼容的Docker CLI环境，可按该环境实际能力使用，但尚未纳入本轮实测。
 
 ## 开始演示
 

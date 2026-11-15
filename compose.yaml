@@ -128,6 +128,10 @@ services:
   web:
     <<: *runtime
     image: semra-web:v0.1.0
+    entrypoint: [/bin/sh, /runtime-web/start.sh]
+    volumes: [./web:/runtime-web:ro]
+    environment:
+      SEMRA_DNS_RESOLVER: ${SEMRA_DNS_RESOLVER:-}
     ports: ['127.0.0.1:${SEMRA_WEB_PORT:-5173}:8080']
     depends_on:
       api: {condition: service_healthy}

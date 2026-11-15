@@ -4,6 +4,7 @@ cd "$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 command -v docker >/dev/null 2>&1 || { echo 'Install and start Docker Desktop first.' >&2; exit 1; }
 docker info >/dev/null 2>&1 || { echo 'Docker is not running.' >&2; exit 1; }
 docker compose version >/dev/null
+[ "$(docker info --format '{{.OSType}}')" = linux ] || { echo "A Linux container runtime is required." >&2; exit 1; }
 version=$(tr -d '\r\n' < VERSION)
 case "$(docker info --format '{{.Architecture}}')" in
   aarch64|arm64) arch=arm64 ;;
