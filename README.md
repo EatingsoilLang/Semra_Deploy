@@ -4,6 +4,15 @@
 
 通过 Docker 提供自然语言查询、智能关联发现与跨数据源分析，不绑定 Mac 或其他单一操作系统。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
 
+## 核心能力
+
+| 能力 | 说明 |
+|---|---|
+| Ontology-grounded NL2SQL | 结合本体语义与结构化需求契约生成、校验和执行只读SQL |
+| Schema Intelligence | 数据库结构采集、表间关联召回、语义分组及关系管理 |
+| Federated Query | 支持跨数据源步骤编排、键绑定和结果合并 |
+| Agentic Workflow | 按需补充资料、必要口径澄清、任务事件与有界修复 |
+
 ## 首次部署
 
 准备 Docker Desktop（使用 Linux containers）或 Linux Docker Engine，以及 Docker Compose v2；建议至少为 Docker 分配 4 个 CPU、8GB 内存，预留 10GB 以上磁盘空间。模型推理与业务数据库均为外部连接，不包含在这个内存建议中。
@@ -74,6 +83,7 @@ docker compose logs --tail 100 api executor
 - **缺少发布文件或校验失败**：安装器会停止，不加载未校验镜像。检查所用仓库版本是否已有对应 Release，并确认能访问 GitHub Releases。
 - **模型尚未配置**：页面可以正常启动，查询需要先配置可用模型。
 - **查询不到业务表**：确认数据源只读账号、网络访问、扫描范围与业务域绑定。
+- **数据库或模型服务在演示电脑上**：容器里的 `localhost` 指容器自身。Windows/macOS 的本机服务通常使用 `host.docker.internal`；Linux 使用容器可访问的宿主机地址，并确认服务监听及访问范围允许容器连接。
 - **停止后数据是否保留**：`docker compose stop` 和常规更新保留卷。不要执行 `docker compose down -v`，该命令会删除数据。
 - **换电脑部署**：除部署文件外，还需迁移 `.env`、元数据库、连接配置与检查点卷；只复制仓库不包含既有业务配置。
 

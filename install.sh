@@ -35,6 +35,7 @@ asset="semra-${version}-linux-${arch}.tar.gz"
 base="https://github.com/EatingsoilLang/Semra_Deploy/releases/download/${version}"
 mkdir -p .release-cache
 curl --fail --location --retry 3 "$base/SHA256SUMS" -o .release-cache/SHA256SUMS
+cmp -s SHA256SUMS .release-cache/SHA256SUMS || { echo "Release checksums differ from this deployment revision; update the repository first." >&2; exit 1; }
 expected=$(awk -v file="$asset" '$2 == file {print $1}' .release-cache/SHA256SUMS)
 [ -n "$expected" ] || { echo 'Release checksum is missing for this architecture.' >&2; exit 1; }
 hash_file() {

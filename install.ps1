@@ -46,6 +46,8 @@ Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile .release-cac
 $entry = Get-Content .release-cache/SHA256SUMS | Where-Object { ($_ -split '\s+', 2)[1] -eq $asset }
 if (-not $entry) { throw 'Release checksum is missing for this architecture.' }
 $expected = ($entry -split '\s+')[0]
+$localEntry = Get-Content SHA256SUMS | Where-Object { ($_ -split '\s+', 2)[1] -eq $asset }
+if (-not $localEntry -or ($localEntry -split '\s+')[0] -ne $expected) { throw 'Release checksums differ from this deployment revision; update the repository first.' }
 $archive = Join-Path '.release-cache' $asset
 if (-not (Test-Path $archive) -or (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
     Write-Host "Downloading protected runtime: $version ($arch)"
