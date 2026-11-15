@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: semora
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the installer first}
+      POSTGRES_PASSWORD: ${SEMRA_POSTGRES_PASSWORD:?Run the installer first}
       POSTGRES_DB: semora_business
       SEMRA_META_PASSWORD: ${SEMRA_META_PASSWORD:?Run the installer first}
     volumes:
@@ -24,7 +24,7 @@ services:
     image: semra-migrate:v0.1.0
     pull_policy: never
     environment:
-      METADATA_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
+      METADATA_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business
       METADATA_API_ROLE: semora_api
     depends_on:
       postgres: {condition: service_healthy}
@@ -33,7 +33,7 @@ services:
     pull_policy: never
     command: [python, -c, 'import asyncio; from app.migrate_langgraph import migrate; asyncio.run(migrate())']
     environment:
-      LANGGRAPH_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business?options=-csearch_path%3Dsemora_meta
+      LANGGRAPH_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business?options=-csearch_path%3Dsemora_meta
       METADATA_API_ROLE: semora_api
     depends_on:
       migrate: {condition: service_completed_successfully}
@@ -42,7 +42,7 @@ services:
     pull_policy: never
     command: [migrate]
     environment:
-      ONTOLOGY_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
+      ONTOLOGY_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business
       SEMORA_DEMO_SEED: 'false'
     depends_on:
       postgres: {condition: service_healthy}
@@ -50,8 +50,8 @@ services:
     <<: *runtime
     image: semra-ontology:v0.1.0
     environment:
-      ONTOLOGY_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
-      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run the installer first}
+      ONTOLOGY_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business
+      INTERNAL_TOKEN: ${SEMRA_INTERNAL_TOKEN:?Run the installer first}
       REQUIRE_INTERNAL_TOKEN: 'true'
     depends_on:
       ontology-migrate: {condition: service_completed_successfully}
@@ -69,7 +69,7 @@ services:
       QUERY_TIMEOUT_MS: '15000'
       MAX_RESULT_ROWS: '1000'
       MAX_RESULT_BYTES: '10485760'
-      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      INTERNAL_TOKEN: ${SEMRA_INTERNAL_TOKEN}
       REQUIRE_INTERNAL_TOKEN: 'true'
       OTEL_EXPORTER_OTLP_ENDPOINT: ''
       SEMORA_ENVIRONMENT: demo
@@ -90,7 +90,7 @@ services:
       LANGGRAPH_DATABASE_URL: postgresql://semora_api:${SEMRA_META_PASSWORD}@postgres:5432/semora_business?options=-csearch_path%3Dsemora_meta
       EXECUTOR_URL: http://executor:8002
       ONTOLOGY_URL: http://ontology:8081
-      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      INTERNAL_TOKEN: ${SEMRA_INTERNAL_TOKEN}
       AUTH_REQUIRED: 'false'
       SEMORA_DEMO_SEED: 'false'
       SEMORA_DEBUG_PAYLOADS: 'false'

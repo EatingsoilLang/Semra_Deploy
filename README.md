@@ -1,8 +1,8 @@
 # Semra_Deploy
 
-**本体驱动的智能数据分析平台 · Windows / macOS / Linux 跨平台部署**
+**本体驱动的智能数据分析平台 · 标准容器镜像部署**
 
-通过 Docker 提供自然语言查询、智能关联发现与跨数据源分析，不绑定 Mac 或其他单一操作系统。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
+提供自然语言查询、智能关联发现与跨数据源分析，通过容器镜像交付，不绑定特定操作系统或容器品牌。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
 
 ## 核心能力
 
@@ -13,7 +13,7 @@
 | Federated Query | 支持跨数据源步骤编排、键绑定和结果合并 |
 | Agentic Workflow | 按需补充资料、必要口径澄清、任务事件与有界修复 |
 
-## 首次部署
+## 已验证的一键部署方式
 
 准备 Docker Desktop（使用 Linux containers）或 Linux Docker Engine，以及 Docker Compose v2；建议至少为 Docker 分配 4 个 CPU、8GB 内存，预留 10GB 以上磁盘空间。模型推理与业务数据库均为外部连接，不包含在这个内存建议中。
 
@@ -37,6 +37,15 @@ sh ./install.sh
 安装器自动识别 Docker 的 AMD64 / ARM64 架构，下载对应 Release，核验 SHA-256，再加载成品镜像并启动。首次下载镜像需要网络；后续启动复用已下载镜像。
 
 完成后打开 **http://127.0.0.1:5173**。端口冲突时，在 `.env` 修改 `SEMRA_WEB_PORT`，再运行安装器。
+
+## 其他容器运行时
+
+应用镜像与数据卷、网络、环境变量的配置相互独立。发布归档可由支持相应镜像格式的工具导入，例如 Podman 或 containerd/nerdctl；这些工具的镜像导入能力不代表当前整套部署清单已经逐一实测。
+
+- [Podman load 官方说明](https://docs.podman.io/en/v5.6.2/markdown/podman-load.1.html)：可导入 Docker archive 或 OCI archive。
+- [nerdctl 官方说明](https://github.com/containerd/nerdctl)：支持镜像归档导入及 Compose 工作流。
+
+替换运行时时，需按 `compose.yaml` 保持服务DNS、持久化卷、环境变量、健康检查及迁移顺序；Web镜像的Nginx目前使用Docker DNS地址 `127.0.0.11`，其他DNS环境需要覆盖对应Nginx配置，不能只把命令中的docker替换掉；Kubernetes等编排环境需转换相应部署清单。当前 `install.sh`、`install.ps1` 使用 Docker CLI / Compose，一键脚本不会自动切换其他运行时。Colima、OrbStack等如果提供兼容的Docker CLI环境，可按该环境实际能力使用，但尚未纳入本轮实测。
 
 ## 开始演示
 

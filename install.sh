@@ -18,7 +18,7 @@ if [ ! -f .env ]; then
   cp .env.example .env
 fi
 umask 077
-for key in POSTGRES_PASSWORD SEMRA_META_PASSWORD INTERNAL_TOKEN; do
+for key in SEMRA_POSTGRES_PASSWORD SEMRA_META_PASSWORD SEMRA_INTERNAL_TOKEN; do
   if ! grep -Eq "^${key}=.+" .env; then
     secret=$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')
     awk -v key="$key" -v value="$secret" '
@@ -50,7 +50,7 @@ if [ ! -f ".release-cache/$asset" ] || [ "$(hash_file ".release-cache/$asset")" 
 fi
 docker load --input ".release-cache/$asset"
 docker compose up -d web
-port=$(sed -n 's/^SEMRA_WEB_PORT=//p' .env | tr -d '\r' | tail -1)
+port=${SEMRA_WEB_PORT:-$(sed -n 's/^SEMRA_WEB_PORT=//p' .env | tr -d '\r' | tail -1)}
 port=${port:-5173}
 ready=false
 for attempt in $(seq 1 90); do

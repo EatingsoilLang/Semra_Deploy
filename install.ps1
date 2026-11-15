@@ -26,7 +26,7 @@ if (-not (Test-Path .env)) {
     Copy-Item .env.example .env
 }
 $lines = @(Get-Content .env)
-foreach ($key in @('POSTGRES_PASSWORD', 'SEMRA_META_PASSWORD', 'INTERNAL_TOKEN')) {
+foreach ($key in @('SEMRA_POSTGRES_PASSWORD', 'SEMRA_META_PASSWORD', 'SEMRA_INTERNAL_TOKEN')) {
     if (-not ($lines | Where-Object { $_ -match "^$key=.+" })) {
         $bytes = New-Object byte[] 32
         $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
@@ -58,7 +58,7 @@ if (-not (Test-Path $archive) -or (Get-FileHash $archive -Algorithm SHA256).Hash
 Invoke-Docker -DockerArgs @('load', '--input', $archive)
 Invoke-Docker -DockerArgs @('compose', 'up', '-d', 'web')
 $portLine = $lines | Where-Object { $_ -match '^SEMRA_WEB_PORT=' } | Select-Object -Last 1
-$port = if ($portLine) { ($portLine -split '=', 2)[1] } else { '5173' }
+$port = if ($env:SEMRA_WEB_PORT) { $env:SEMRA_WEB_PORT } elseif ($portLine) { ($portLine -split '=', 2)[1] } else { '5173' }
 $ready = $false
 for ($attempt = 0; $attempt -lt 90; $attempt++) {
     try { $null = Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/v1/model/status" -TimeoutSec 5; $ready = $true; break } catch { Start-Sleep -Seconds 2 }
