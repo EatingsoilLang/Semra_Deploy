@@ -1,0 +1,80 @@
+# Semra_Deploy
+
+**本体驱动的智能数据分析平台 · Windows / macOS / Linux 跨平台部署**
+
+通过 Docker 提供自然语言查询、智能关联发现与跨数据源分析，不绑定 Mac 或其他单一操作系统。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
+
+## 首次部署
+
+准备 Docker Desktop（使用 Linux containers）或 Linux Docker Engine，以及 Docker Compose v2；建议至少为 Docker 分配 4 个 CPU、8GB 内存，预留 10GB 以上磁盘空间。模型推理与业务数据库均为外部连接，不包含在这个内存建议中。
+
+```sh
+git clone https://github.com/EatingsoilLang/Semra_Deploy.git
+cd Semra_Deploy
+```
+
+**Windows PowerShell：**
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+**macOS / Linux：**
+
+```sh
+sh ./install.sh
+```
+
+安装器自动识别 Docker 的 AMD64 / ARM64 架构，下载对应 Release，核验 SHA-256，再加载成品镜像并启动。首次下载镜像需要网络；后续启动复用已下载镜像。
+
+完成后打开 **http://127.0.0.1:5173**。端口冲突时，在 `.env` 修改 `SEMRA_WEB_PORT`，再运行安装器。
+
+## 开始演示
+
+1. 在设置页面配置并测试模型连接。
+2. 添加你自己的只读数据源，完成结构扫描。
+3. 显式点击更新关联关系，查看生效与待审核关系。
+4. 创建业务域并绑定数据源；需要业务知识时，再配置外部 WeKnora 与知识库绑定。
+5. 在查询工作台输入自然语言问题，查看结果、SQL 和执行记录。
+
+默认不安装客户数据库、不附带客户数据或任何真实模型密钥。模型和数据库可位于本机或远程，演示电脑需要能访问它们。
+
+## 日常启动、停止与更新
+
+```sh
+# 已安装后，直接启动；无须再次下载镜像
+docker compose up -d web
+
+# 停止，保留数据库与配置
+docker compose stop
+
+# 查看运行情况和日志
+docker compose ps
+docker compose logs --tail 100 api executor
+```
+
+更新到发布方提供的新版本：Windows 执行 `powershell -ExecutionPolicy Bypass -File .\update.ps1`；macOS / Linux 执行 `sh ./update.sh`。更新会拉取最新部署清单，下载并核验对应镜像；不会删除数据卷。更新前应备份 `.env` 及 Docker 数据卷，数据库迁移不保证可由旧版本自动回退。
+
+## 交付内容
+
+| 内容 | 形式 |
+|---|---|
+| API / Agent / Executor 自有实现 | Cython 原生扩展，最终镜像不附带实现 `.py`、`.pyc` 或生成的 C 文件 |
+| 本体服务 | Go 二进制 |
+| Web | 关闭 source map 的构建产物 |
+| PostgreSQL、元数据迁移 | 独立容器与必要的 schema 迁移资产 |
+| 连接与研究状态 | 本地加密配置卷、元数据库和持久化检查点卷 |
+
+公开仓库中的安装脚本、部署配置、许可证与初始化 SQL 是可读资产。编译提高实现提取与修改的门槛，不是加密；前端 JavaScript 和运行时字符串仍可检查。源码开发和成品构建由发布方维护；演示方通过网页配置和已发布镜像更新系统。
+
+本地自动生成的 `.env` 包含随机平台凭据，不应上传或发送给其他人。数据库凭据在 Executor 中加密保存，卷与加密密钥须一起备份。默认只将网页端口绑定到本机，平台 PostgreSQL 与内部执行接口不对宿主机开放。
+
+## 常见情况
+
+- **缺少发布文件或校验失败**：安装器会停止，不加载未校验镜像。检查所用仓库版本是否已有对应 Release，并确认能访问 GitHub Releases。
+- **模型尚未配置**：页面可以正常启动，查询需要先配置可用模型。
+- **查询不到业务表**：确认数据源只读账号、网络访问、扫描范围与业务域绑定。
+- **停止后数据是否保留**：`docker compose stop` 和常规更新保留卷。不要执行 `docker compose down -v`，该命令会删除数据。
+- **换电脑部署**：除部署文件外，还需迁移 `.env`、元数据库、连接配置与检查点卷；只复制仓库不包含既有业务配置。
+
+发布版本见 [Releases](https://github.com/EatingsoilLang/Semra_Deploy/releases)，第三方说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

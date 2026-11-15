@@ -1,0 +1,137 @@
+name: semra-demo
+x-runtime: &runtime
+  restart: unless-stopped
+  pull_policy: never
+services:
+  postgres:
+    image: semra-postgres:v0.1.0
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: semora
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run the installer first}
+      POSTGRES_DB: semora_business
+      SEMRA_META_PASSWORD: ${SEMRA_META_PASSWORD:?Run the installer first}
+    volumes:
+      - metadata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U semora -d semora_business']
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  migrate:
+    image: semra-migrate:v0.1.0
+    pull_policy: never
+    environment:
+      METADATA_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
+      METADATA_API_ROLE: semora_api
+    depends_on:
+      postgres: {condition: service_healthy}
+  langgraph-migrate:
+    image: semra-api:v0.1.0
+    pull_policy: never
+    command: [python, -c, 'import asyncio; from app.migrate_langgraph import migrate; asyncio.run(migrate())']
+    environment:
+      LANGGRAPH_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business?options=-csearch_path%3Dsemora_meta
+      METADATA_API_ROLE: semora_api
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+  ontology-migrate:
+    image: semra-ontology:v0.1.0
+    pull_policy: never
+    command: [migrate]
+    environment:
+      ONTOLOGY_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
+      SEMORA_DEMO_SEED: 'false'
+    depends_on:
+      postgres: {condition: service_healthy}
+  ontology:
+    <<: *runtime
+    image: semra-ontology:v0.1.0
+    environment:
+      ONTOLOGY_DATABASE_URL: postgresql://semora:${POSTGRES_PASSWORD}@postgres:5432/semora_business
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:?Run the installer first}
+      REQUIRE_INTERNAL_TOKEN: 'true'
+    depends_on:
+      ontology-migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, /ontology, healthcheck]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+  executor:
+    <<: *runtime
+    image: semra-executor:v0.1.0
+    volumes: [executor-config:/data/config]
+    environment:
+      SCAN_TIMEOUT_MS: '60000'
+      QUERY_TIMEOUT_MS: '15000'
+      MAX_RESULT_ROWS: '1000'
+      MAX_RESULT_BYTES: '10485760'
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      REQUIRE_INTERNAL_TOKEN: 'true'
+      OTEL_EXPORTER_OTLP_ENDPOINT: ''
+      SEMORA_ENVIRONMENT: demo
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8002/healthz", timeout=5)']
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 20s
+  api:
+    <<: *runtime
+    image: semra-api:v0.1.0
+    volumes: [research-checkpoints:/var/lib/semora/relationship-checkpoints]
+    environment:
+      METADATA_DATABASE_URL: postgresql://semora_api:${SEMRA_META_PASSWORD}@postgres:5432/semora_business
+      LANGGRAPH_DATABASE_URL: postgresql://semora_api:${SEMRA_META_PASSWORD}@postgres:5432/semora_business?options=-csearch_path%3Dsemora_meta
+      EXECUTOR_URL: http://executor:8002
+      ONTOLOGY_URL: http://ontology:8081
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN}
+      AUTH_REQUIRED: 'false'
+      SEMORA_DEMO_SEED: 'false'
+      SEMORA_DEBUG_PAYLOADS: 'false'
+      SEMORA_ENVIRONMENT: demo
+      OTEL_EXPORTER_OTLP_ENDPOINT: ''
+      CORS_ORIGINS: http://localhost:${SEMRA_WEB_PORT:-5173},http://127.0.0.1:${SEMRA_WEB_PORT:-5173}
+      LLM_MODE: optional
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+      LLM_ENABLE_THINKING: 'false'
+      LLM_TIMEOUT_SECONDS: '300'
+      LLM_REQUEST_RETRIES: '1'
+      LLM_STREAM_ENABLED: 'true'
+      LLM_NO_DELIVERY_SECONDS: '60'
+      RELATIONSHIP_RESPONSE_FORMAT: json_object
+      RELATIONSHIP_MODEL_CONCURRENCY: '3'
+      RELATIONSHIP_AGENT_MAX_STEPS: '8'
+      RELATIONSHIP_NO_DELIVERY_SECONDS: '300'
+      RELATIONSHIP_CHECKPOINT_DIR: /var/lib/semora/relationship-checkpoints
+      SEMORA_WEKNORA_BASE_URL: ${SEMORA_WEKNORA_BASE_URL:-}
+      WEKNORA_BASE_URL: ${SEMORA_WEKNORA_BASE_URL:-}
+      WEKNORA_API_KEY: ${SEMORA_WEKNORA_API_KEY:-}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      langgraph-migrate: {condition: service_completed_successfully}
+      ontology: {condition: service_healthy}
+      executor: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, 'import urllib.request; urllib.request.urlopen("http://localhost:8000/healthz", timeout=5)']
+      interval: 5s
+      timeout: 10s
+      retries: 60
+      start_period: 30s
+  web:
+    <<: *runtime
+    image: semra-web:v0.1.0
+    ports: ['127.0.0.1:${SEMRA_WEB_PORT:-5173}:8080']
+    depends_on:
+      api: {condition: service_healthy}
+volumes:
+  metadata:
+  executor-config:
+  research-checkpoints:
