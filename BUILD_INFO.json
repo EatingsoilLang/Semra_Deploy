@@ -1,23 +1,38 @@
 {
-  "version": "v0.1.1",
-  "source_revision": "6a6f95118424243480b5badf234c445deef58733",
+  "version": "v0.1.2",
+  "source_revision": "0aa388bef70c8db73ea134d87d9ff5c812b77fd1",
   "release_date": "2026-11-16",
   "platforms": {
     "amd64": {
-      "api": "sha256:fec1e8a63742b64e27e3bf87c91c73c1877c8e409446625dc6bd1cd0b28efd47",
-      "executor": "sha256:f0d434b428908ca864744c7bd21372283e9e3b9d11160822374cfd3f2c64bf5f",
-      "ontology": "sha256:61579720e5b615e9a52ecd3afdddb0c7068680ebb7efd5805ac583fd2822040d",
-      "web": "sha256:a0a5680a0c59f89dc58cf96278c9e693918ddb62dafbefa7d2dcaa0f2aa4e5e5",
+      "api": "sha256:c2afe81aa9d1f5f47b81bd365f81e33aaa64f2d6fe84e1c2ea31603739362c33",
+      "executor": "sha256:a15e501385889571535f2f2062a5e887b76453201f032ac2f99d800c49bc33df",
+      "ontology": "sha256:3a33ef03a4abe5a03079e564fb6474b44ff54b12eee3f6683026f844701b85f8",
+      "web": "sha256:56fe78489810b9b2cc48830bf7949007f49c0c052ef9c4c086feb9c306974375",
       "migrate": "sha256:f0ef84328b4d6d7ad552f9f7d6ab85e703e29f658ede847ee8c5b91cd388fb06",
       "postgres": "sha256:1f02b99badcfa0b2ca3130da1b29d2843efd4556a7631b7594cced3998cc9069"
     },
     "arm64": {
-      "api": "sha256:99de572816811cdba0f224f2cfe3a7f431d70f23052da1002aefd813b7056ef4",
-      "executor": "sha256:adf69ee52a474a61741c40900efdcf6115f776c193407e8285468c90212412fe",
-      "ontology": "sha256:d01aad69c8832e5cb3642d30b032cb300114bab117e17292f71adb4c6595e0f2",
-      "web": "sha256:b4e80ce8bb3a97bb100f09b9d9c10c1d9baf49a15c1eb0123dd1321689d018b9",
+      "api": "sha256:eaf7b467151374e36b45174cf25e88869db94b532c3a0ba51bf44e15cb7fe29a",
+      "executor": "sha256:dc91c46d0b0ac991bac779b05d7b16bccd93cce17b2dd4f8df09ccc1dbf8a8db",
+      "ontology": "sha256:0061d0a0e5998fbb10d00f9aa8b8c1ac655648e2080f595250bae7f027a9cad6",
+      "web": "sha256:8460fa495debcb597ccf0893baf06006d757d49718498e4f2326dab16c93352d",
       "migrate": "sha256:d9bf502fdc1a2b0997fd7b5e9e864947214515b7cd325c544f40c5770015b8ea",
       "postgres": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
+    }
+  },
+  "synthetic_compression_measurement": {
+    "fixture": "synthetic, two tables with identical 100-column definitions; not production measurement",
+    "query_material": {
+      "raw_bytes": 105920,
+      "v011_encoded_bytes": 59740,
+      "v012_encoded_bytes": 32559,
+      "reduction_vs_v011_percent": 45.5,
+      "roundtrip_lossless": true
+    },
+    "sql_projection": {
+      "before_bytes": 1460,
+      "after_bytes": 1077,
+      "reduction_percent": 26.2
     }
   }
 }
