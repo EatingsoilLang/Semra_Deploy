@@ -103,4 +103,6 @@ docker compose logs --tail 100 api executor
 - **停止后数据是否保留**：`docker compose stop` 和常规更新保留卷。不要执行 `docker compose down -v`，该命令会删除数据。
 - **换电脑部署**：除部署文件外，还需迁移 `.env`、元数据库、连接配置与检查点卷；只复制仓库不包含既有业务配置。
 
+更新内容见 [CHANGELOG.md](CHANGELOG.md)，构建信息见 [BUILD_INFO.json](BUILD_INFO.json)。
+
 发布版本见 [Releases](https://github.com/EatingsoilLang/Semra_Deploy/releases)，第三方说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

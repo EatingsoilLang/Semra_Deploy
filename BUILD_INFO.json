@@ -1,0 +1,23 @@
+{
+  "version": "v0.1.1",
+  "source_revision": "6a6f95118424243480b5badf234c445deef58733",
+  "release_date": "2026-11-16",
+  "platforms": {
+    "amd64": {
+      "api": "sha256:fec1e8a63742b64e27e3bf87c91c73c1877c8e409446625dc6bd1cd0b28efd47",
+      "executor": "sha256:f0d434b428908ca864744c7bd21372283e9e3b9d11160822374cfd3f2c64bf5f",
+      "ontology": "sha256:61579720e5b615e9a52ecd3afdddb0c7068680ebb7efd5805ac583fd2822040d",
+      "web": "sha256:a0a5680a0c59f89dc58cf96278c9e693918ddb62dafbefa7d2dcaa0f2aa4e5e5",
+      "migrate": "sha256:f0ef84328b4d6d7ad552f9f7d6ab85e703e29f658ede847ee8c5b91cd388fb06",
+      "postgres": "sha256:1f02b99badcfa0b2ca3130da1b29d2843efd4556a7631b7594cced3998cc9069"
+    },
+    "arm64": {
+      "api": "sha256:99de572816811cdba0f224f2cfe3a7f431d70f23052da1002aefd813b7056ef4",
+      "executor": "sha256:adf69ee52a474a61741c40900efdcf6115f776c193407e8285468c90212412fe",
+      "ontology": "sha256:d01aad69c8832e5cb3642d30b032cb300114bab117e17292f71adb4c6595e0f2",
+      "web": "sha256:b4e80ce8bb3a97bb100f09b9d9c10c1d9baf49a15c1eb0123dd1321689d018b9",
+      "migrate": "sha256:d9bf502fdc1a2b0997fd7b5e9e864947214515b7cd325c544f40c5770015b8ea",
+      "postgres": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
+    }
+  }
+}
