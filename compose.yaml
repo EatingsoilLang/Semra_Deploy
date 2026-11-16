@@ -4,7 +4,7 @@ x-runtime: &runtime
   pull_policy: never
 services:
   postgres:
-    image: semra-postgres:v0.1.2
+    image: semra-postgres:v0.1.3
     pull_policy: never
     restart: unless-stopped
     environment:
@@ -21,7 +21,7 @@ services:
       timeout: 5s
       retries: 60
   migrate:
-    image: semra-migrate:v0.1.2
+    image: semra-migrate:v0.1.3
     pull_policy: never
     environment:
       METADATA_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business
@@ -29,7 +29,7 @@ services:
     depends_on:
       postgres: {condition: service_healthy}
   langgraph-migrate:
-    image: semra-api:v0.1.2
+    image: semra-api:v0.1.3
     pull_policy: never
     command: [python, -c, 'import asyncio; from app.migrate_langgraph import migrate; asyncio.run(migrate())']
     environment:
@@ -38,7 +38,7 @@ services:
     depends_on:
       migrate: {condition: service_completed_successfully}
   ontology-migrate:
-    image: semra-ontology:v0.1.2
+    image: semra-ontology:v0.1.3
     pull_policy: never
     command: [migrate]
     environment:
@@ -48,7 +48,7 @@ services:
       postgres: {condition: service_healthy}
   ontology:
     <<: *runtime
-    image: semra-ontology:v0.1.2
+    image: semra-ontology:v0.1.3
     environment:
       ONTOLOGY_DATABASE_URL: postgresql://semora:${SEMRA_POSTGRES_PASSWORD}@postgres:5432/semora_business
       INTERNAL_TOKEN: ${SEMRA_INTERNAL_TOKEN:?Run the installer first}
@@ -62,11 +62,12 @@ services:
       retries: 60
   executor:
     <<: *runtime
-    image: semra-executor:v0.1.2
+    image: semra-executor:v0.1.3
     volumes: [executor-config:/data/config]
     environment:
       SCAN_TIMEOUT_MS: '60000'
       QUERY_TIMEOUT_MS: '30000'
+      RELATIONSHIP_PROFILE_TIMEOUT_MS: ${RELATIONSHIP_PROFILE_TIMEOUT_MS:-30000}
       MAX_RESULT_ROWS: '1000'
       MAX_RESULT_BYTES: '10485760'
       INTERNAL_TOKEN: ${SEMRA_INTERNAL_TOKEN}
@@ -83,7 +84,7 @@ services:
       start_period: 20s
   api:
     <<: *runtime
-    image: semra-api:v0.1.2
+    image: semra-api:v0.1.3
     volumes: [research-checkpoints:/var/lib/semora/relationship-checkpoints]
     environment:
       METADATA_DATABASE_URL: postgresql://semora_api:${SEMRA_META_PASSWORD}@postgres:5432/semora_business
@@ -127,7 +128,7 @@ services:
       start_period: 30s
   web:
     <<: *runtime
-    image: semra-web:v0.1.2
+    image: semra-web:v0.1.3
     entrypoint: [/bin/sh, /runtime-web/start.sh]
     volumes: [./web:/runtime-web:ro]
     environment:
