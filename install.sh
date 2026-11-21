@@ -12,7 +12,7 @@ case "$(docker info --format '{{.Architecture}}')" in
   *) echo 'This release supports Linux AMD64 and ARM64 containers.' >&2; exit 1 ;;
 esac
 if [ ! -f .env ]; then
-  if docker volume inspect "${COMPOSE_PROJECT_NAME:-semra-demo}_metadata" >/dev/null 2>&1; then
+  if docker volume inspect "${COMPOSE_PROJECT_NAME:-semra-offline-preview}_metadata" >/dev/null 2>&1; then
     echo 'Existing database volume found. Restore its .env before starting; no data was changed.' >&2
     exit 1
   fi
@@ -52,7 +52,7 @@ fi
 docker load --input ".release-cache/$asset"
 docker compose up -d web
 port=${SEMRA_WEB_PORT:-$(sed -n 's/^SEMRA_WEB_PORT=//p' .env | tr -d '\r' | tail -1)}
-port=${port:-5173}
+port=${port:-5183}
 ready=false
 for attempt in $(seq 1 90); do
   if curl --fail --silent "http://127.0.0.1:$port/api/v1/model/status" >/dev/null 2>&1; then ready=true; break; fi

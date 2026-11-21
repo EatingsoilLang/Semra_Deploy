@@ -20,7 +20,7 @@ switch ($machineArch) {
     default { throw "Unsupported architecture: $machineArch" }
 }
 if (-not (Test-Path .env)) {
-    $projectName = if ($env:COMPOSE_PROJECT_NAME) { $env:COMPOSE_PROJECT_NAME } else { 'semra-demo' }
+    $projectName = if ($env:COMPOSE_PROJECT_NAME) { $env:COMPOSE_PROJECT_NAME } else { 'semra-offline-preview' }
     & docker volume inspect "${projectName}_metadata" *> $null
     if ($LASTEXITCODE -eq 0) { throw 'Existing database volume found. Restore its .env first; no data was changed.' }
     Copy-Item .env.example .env
@@ -58,7 +58,7 @@ if (-not (Test-Path $archive) -or (Get-FileHash $archive -Algorithm SHA256).Hash
 Invoke-Docker -DockerArgs @('load', '--input', $archive)
 Invoke-Docker -DockerArgs @('compose', 'up', '-d', 'web')
 $portLine = $lines | Where-Object { $_ -match '^SEMRA_WEB_PORT=' } | Select-Object -Last 1
-$port = if ($env:SEMRA_WEB_PORT) { $env:SEMRA_WEB_PORT } elseif ($portLine) { ($portLine -split '=', 2)[1] } else { '5173' }
+$port = if ($env:SEMRA_WEB_PORT) { $env:SEMRA_WEB_PORT } elseif ($portLine) { ($portLine -split '=', 2)[1] } else { '5183' }
 $ready = $false
 for ($attempt = 0; $attempt -lt 90; $attempt++) {
     try { $null = Invoke-RestMethod -Uri "http://127.0.0.1:$port/api/v1/model/status" -TimeoutSec 5; $ready = $true; break } catch { Start-Sleep -Seconds 2 }

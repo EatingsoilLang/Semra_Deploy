@@ -1,5 +1,9 @@
 # 更新记录
 
+## v0.2.0-offline.1 · 2026-11-21（预览）
+
+来自codex/offline-relationship-parity分支49e83cb。新增离线DDL／文档建模、文档动态编目与离线业务域SQL生成。部署与边界见RELEASE_NOTES.md；正式版main保持不变。
+
 ## v0.1.3 · 2026-11-17
 
 源码提交：`c2d7e62`（修复关联发布序列化并优化双向取证与超时待确认）。
