@@ -37,3 +37,9 @@ does not change the licenses or notice obligations of their dependencies.
 - Custom JDBC bundles are administrator-supplied; Semora retains hashes and versions. Their own licenses and dependencies remain applicable.
 
 JRE and Maven base images retain their bundled third-party notices. Java Worker is Semora-owned code and communicates through JSON; database credentials are not command-line arguments.
+
+## Offline document import preview
+
+- openpyxl 3.1.5: MIT; XLSX import.
+- python-docx 1.2.0: MIT; DOCX import.
+- lxml 6.1.3: BSD-3-Clause; document XML processing. Bundled library notices remain with the installed distribution.

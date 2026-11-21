@@ -1,23 +1,34 @@
 {
-  "version": "v0.1.3",
-  "source_revision": "c2d7e62c6ee02c0860ad4938b698cf3861771a32",
-  "release_date": "2026-11-17",
+  "version": "v0.1.4",
+  "source_branch": "codex/offline-relationship-parity",
+  "source_revision": "49e83cb622412a178534e6f61a5f4c04b2747a52",
+  "release_date": "2026-11-21",
+  "preview": false,
   "platforms": {
     "amd64": {
-      "api": "sha256:d8777ac110eb32c7225434b673b5222680493f363024e44844e3a9c814b369ea",
-      "executor": "sha256:18465dc57ecee4f491a49d8a39fe1fc325a78ece8161bbd6e60f899a6febe29b",
-      "ontology": "sha256:3a33ef03a4abe5a03079e564fb6474b44ff54b12eee3f6683026f844701b85f8",
-      "web": "sha256:56fe78489810b9b2cc48830bf7949007f49c0c052ef9c4c086feb9c306974375",
-      "migrate": "sha256:f0ef84328b4d6d7ad552f9f7d6ab85e703e29f658ede847ee8c5b91cd388fb06",
+      "api": "sha256:8f19db6724d6025d65175b75558dd0fe3a725f6fb675940ce247430fc6002b96",
+      "executor": "sha256:c697fff4e091247e689dc7213c5f99ee6d7a1994fe13802115c43e3b4a218f7e",
+      "ontology": "sha256:ed3bfbcd5c0553b24c7f2aff3cebccc6ea6c28b111c96fd0aa8360781de432de",
+      "web": "sha256:16ebc2a76ad08da01aa33b4a5e30d056f170d2085859009f27aff25609bc7b20",
+      "offline": "sha256:ac6d9052da7b955e57bf0f898d00c1de1615ff69466dc4721d4cee807b5bfe06",
+      "migrate": "sha256:8ab3ceeebbacae70e9529a3ff217b6f44ba97cf8178ad095de24bd5402feb673",
       "postgres": "sha256:1f02b99badcfa0b2ca3130da1b29d2843efd4556a7631b7594cced3998cc9069"
     },
     "arm64": {
-      "api": "sha256:c12159347b87b27325ba2f46a9062b1146794860cad26403b83dd37ae911d0d8",
-      "executor": "sha256:2e04816794c5b8562f9989fcf5f7ec822330396c17b6a0808753e30bcb6322cc",
-      "ontology": "sha256:0061d0a0e5998fbb10d00f9aa8b8c1ac655648e2080f595250bae7f027a9cad6",
-      "web": "sha256:8460fa495debcb597ccf0893baf06006d757d49718498e4f2326dab16c93352d",
-      "migrate": "sha256:d9bf502fdc1a2b0997fd7b5e9e864947214515b7cd325c544f40c5770015b8ea",
+      "api": "sha256:46fbb4700e441bd1acd56a3ae1f4611d19f2e4aa3da68f14ba2e92d02ecfd676",
+      "executor": "sha256:0c97a4d69943d1cd9dbc2f283d05bfa96c0f15fb5da88ff5b9f93633eaff348f",
+      "ontology": "sha256:6fd4b0bb82c91f1f5ad0f5653a7db50c121b2893ed5fa2cc04691eda98a49ffb",
+      "web": "sha256:5c91b9b8ccdad0f6a96858652b159a970d0b614e9f60f8d8c310ffa532e3d720",
+      "offline": "sha256:b9953c8cab267d1f4a0dc4e4d03e00a4ae1069623c0dc6f173feb43140426995",
+      "migrate": "sha256:9869b0a5d7338b75ce03319b51412fff7e98146a378f51389288fe6225403701",
       "postgres": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
     }
-  }
+  },
+  "checks": {
+    "source_passed": 892,
+    "source_skipped": 6,
+    "native_extension_passed_per_arch": 29,
+    "native_api_selected_passed_per_arch": 50
+  },
+  "delivery_note": "Offline backend compiled separately with Cython; application source unchanged from pinned branch; new 017 metadata migration included."
 }
