@@ -22,3 +22,7 @@ Windows运行 `powershell -ExecutionPolicy Bypass -File .\install.ps1`；macOS/L
 ## 验证结果
 
 源码892项通过、6项跳过；两种架构的编译API相关测试各50项、编译离线后端各29项通过，完整空环境启动通过。未做生产模型准确率验证或Windows桌面实机验收。详见VERIFICATION.md。
+
+## 私有仓库访问
+
+仓库目前为私有。安装GitHub CLI并执行`gh auth login`，使用拥有本仓库读取权限的账号；克隆及下载均需要授权。预览安装脚本优先使用已登录的gh下载并继续校验SHA-256；不会将GitHub凭据写入部署仓库。

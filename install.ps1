@@ -41,8 +41,21 @@ foreach ($key in @('SEMRA_POSTGRES_PASSWORD', 'SEMRA_META_PASSWORD', 'SEMRA_INTE
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $asset = "semra-$version-linux-$arch.tar.gz"
 $base = "https://github.com/EatingsoilLang/Semra_Deploy/releases/download/$version"
+function Get-ReleaseAsset {
+    param([string]$Name, [string]$Destination)
+    if (Get-Command gh -ErrorAction SilentlyContinue) {
+        & gh auth status *> $null
+        if ($LASTEXITCODE -eq 0) {
+            & gh release download $version --repo EatingsoilLang/Semra_Deploy --pattern $Name --output $Destination --clobber
+            if ($LASTEXITCODE -ne 0) { throw 'Release download failed. Check repository access.' }
+            return
+        }
+    }
+    try { Invoke-WebRequest -UseBasicParsing -Uri "$base/$Name" -OutFile $Destination }
+    catch { throw 'For a private repository, install GitHub CLI and run gh auth login with an authorized account.' }
+}
 New-Item -ItemType Directory -Path .release-cache -Force | Out-Null
-Invoke-WebRequest -UseBasicParsing -Uri "$base/SHA256SUMS" -OutFile .release-cache/SHA256SUMS
+Get-ReleaseAsset 'SHA256SUMS' '.release-cache/SHA256SUMS'
 $entry = Get-Content .release-cache/SHA256SUMS | Where-Object { ($_ -split '\s+', 2)[1] -eq $asset }
 if (-not $entry) { throw 'Release checksum is missing for this architecture.' }
 $expected = ($entry -split '\s+')[0]
@@ -51,7 +64,7 @@ if (-not $localEntry -or ($localEntry -split '\s+')[0] -ne $expected) { throw 'R
 $archive = Join-Path '.release-cache' $asset
 if (-not (Test-Path $archive) -or (Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
     Write-Host "Downloading protected runtime: $version ($arch)"
-    Invoke-WebRequest -UseBasicParsing -Uri "$base/$asset" -OutFile "$archive.part"
+    Get-ReleaseAsset $asset "$archive.part"
     if ((Get-FileHash "$archive.part" -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Checksum mismatch; archive was not loaded.' }
     Move-Item "$archive.part" $archive -Force
 }

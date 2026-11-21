@@ -35,7 +35,17 @@ chmod 600 .env
 asset="semra-${version}-linux-${arch}.tar.gz"
 base="https://github.com/EatingsoilLang/Semra_Deploy/releases/download/${version}"
 mkdir -p .release-cache
-curl --fail --location --retry 3 "$base/SHA256SUMS" -o .release-cache/SHA256SUMS
+fetch_asset() {
+  if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
+    gh release download "$version" --repo EatingsoilLang/Semra_Deploy --pattern "$1" --output "$2" --clobber
+  else
+    curl --fail --location --retry 3 --connect-timeout 20 "$base/$1" -o "$2" || {
+      echo 'For a private repository, install GitHub CLI and run gh auth login with an authorized account.' >&2
+      return 1
+    }
+  fi
+}
+fetch_asset SHA256SUMS .release-cache/SHA256SUMS
 cmp -s SHA256SUMS .release-cache/SHA256SUMS || { echo "Release checksums differ from this deployment revision; update the repository first." >&2; exit 1; }
 expected=$(awk -v file="$asset" '$2 == file {print $1}' .release-cache/SHA256SUMS)
 [ -n "$expected" ] || { echo 'Release checksum is missing for this architecture.' >&2; exit 1; }
@@ -45,7 +55,7 @@ hash_file() {
 }
 if [ ! -f ".release-cache/$asset" ] || [ "$(hash_file ".release-cache/$asset")" != "$expected" ]; then
   echo "Downloading protected runtime: $version ($arch)"
-  curl --fail --location --retry 3 "$base/$asset" -o ".release-cache/$asset.part"
+  fetch_asset "$asset" ".release-cache/$asset.part"
   [ "$(hash_file ".release-cache/$asset.part")" = "$expected" ] || { echo 'Checksum mismatch; archive was not loaded.' >&2; exit 1; }
   mv ".release-cache/$asset.part" ".release-cache/$asset"
 fi
