@@ -36,6 +36,7 @@ asset="semra-${version}-linux-${arch}.tar.gz"
 base="https://github.com/EatingsoilLang/Semra_Deploy/releases/download/${version}"
 mkdir -p .release-cache
 fetch_asset() {
+  if curl --fail --silent --show-error --location --retry 2 --connect-timeout 20 "$base/$1" -o "$2"; then return 0; fi
   if command -v gh >/dev/null 2>&1 && gh auth status >/dev/null 2>&1; then
     gh release download "$version" --repo EatingsoilLang/Semra_Deploy --pattern "$1" --output "$2" --clobber
   elif command -v python3 >/dev/null 2>&1; then

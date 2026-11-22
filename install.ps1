@@ -43,6 +43,7 @@ $asset = "semra-$version-linux-$arch.tar.gz"
 $base = "https://github.com/EatingsoilLang/Semra_Deploy/releases/download/$version"
 function Get-ReleaseAsset {
     param([string]$Name, [string]$Destination)
+    try { Invoke-WebRequest -UseBasicParsing -Uri "$base/$Name" -OutFile $Destination; return } catch { }
     if (Get-Command gh -ErrorAction SilentlyContinue) {
         & gh auth status *> $null
         if ($LASTEXITCODE -eq 0) {
