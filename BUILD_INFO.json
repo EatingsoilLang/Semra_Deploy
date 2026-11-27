@@ -1,27 +1,27 @@
 {
-  "version": "v0.1.5",
+  "version": "v0.1.6",
   "source_branch": "codex/offline-relationship-parity",
-  "source_revision": "297a5a3726dcebce0f690c0b1902978c2037404f",
-  "release_date": "2026-11-22",
+  "source_revision": "ede6a9319620efc34db80ba5343324d0ccb1dd8f",
+  "release_date": "2026-11-27",
   "build_adaptations": [
     "Hive token slice wrapped in list only in build copy for Cython compatibility"
   ],
   "platforms": {
     "amd64": {
-      "api": "sha256:68ea3d644a3c2cc37ea363708ad3313fdf9784ca918647965062ad91a3f8efbf",
+      "api": "sha256:87cd87b53bbd38142b1a5708d417acf134ac6b9a7d2d45d00fe115ac0883ead8",
       "executor": "sha256:c697fff4e091247e689dc7213c5f99ee6d7a1994fe13802115c43e3b4a218f7e",
       "ontology": "sha256:ed3bfbcd5c0553b24c7f2aff3cebccc6ea6c28b111c96fd0aa8360781de432de",
       "web": "sha256:c8b96578b1ffc2348ff55b6640b7d3a2f538980a44caeed475cd1d24d15833d2",
-      "offline": "sha256:c4638c367ccb57f88ad24ef5aaadc1e30072e88f32089f2da68d738ebd15a653",
+      "offline": "sha256:94a3fc4e4b38e3141a90d80013ca256012b8a3594a0be5c05373679bbd53abf2",
       "migrate": "sha256:8ab3ceeebbacae70e9529a3ff217b6f44ba97cf8178ad095de24bd5402feb673",
       "postgres": "sha256:1f02b99badcfa0b2ca3130da1b29d2843efd4556a7631b7594cced3998cc9069"
     },
     "arm64": {
-      "api": "sha256:4c4090b90e750baf4a7c4aa0617eef78cb3191c30e9021c3a98e7ec6042d0f43",
+      "api": "sha256:5953fb26a4fc95dc1f80f561c585fd34bcb3e84aa1ed9f79ccff8602b3eb3f4d",
       "executor": "sha256:0c97a4d69943d1cd9dbc2f283d05bfa96c0f15fb5da88ff5b9f93633eaff348f",
       "ontology": "sha256:6fd4b0bb82c91f1f5ad0f5653a7db50c121b2893ed5fa2cc04691eda98a49ffb",
       "web": "sha256:7022bf9a3f4928a249d0e2595d173645f6b03cd1227fcb302e5d5646d310f7b7",
-      "offline": "sha256:20d04c8c65bc114f3bbf8eea039ea21c197aa6cef9a7177ecd1481dcf41e12b4",
+      "offline": "sha256:25a1484aef43778daf876c3476abcbe61ac0a1ef1abfe2bb3ec8f2c9ebdc145a",
       "migrate": "sha256:9869b0a5d7338b75ce03319b51412fff7e98146a378f51389288fe6225403701",
       "postgres": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
     }
