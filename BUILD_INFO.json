@@ -1,27 +1,24 @@
 {
-  "version": "v0.1.6",
-  "source_branch": "codex/offline-relationship-parity",
-  "source_revision": "ede6a9319620efc34db80ba5343324d0ccb1dd8f",
-  "release_date": "2026-11-27",
-  "build_adaptations": [
-    "Hive token slice wrapped in list only in build copy for Cython compatibility"
-  ],
+  "version": "v0.1.7",
+  "source_branch": "feature/cheersai-visual-identity",
+  "source_revision": "a89ef84efc4aec05978e7e35103f8d2ce13b8889",
+  "release_date": "2026-11-30",
   "platforms": {
     "amd64": {
-      "api": "sha256:87cd87b53bbd38142b1a5708d417acf134ac6b9a7d2d45d00fe115ac0883ead8",
-      "executor": "sha256:c697fff4e091247e689dc7213c5f99ee6d7a1994fe13802115c43e3b4a218f7e",
+      "api": "sha256:001ec3705304a714f46443e2373c8e4ea299b37a184aa57c2063bcb8b2d4cf9b",
+      "executor": "sha256:f14958e9f4677dfff59eb5e25eb149cb34a619fc78118fb71326911fafa0ccd2",
       "ontology": "sha256:ed3bfbcd5c0553b24c7f2aff3cebccc6ea6c28b111c96fd0aa8360781de432de",
-      "web": "sha256:c8b96578b1ffc2348ff55b6640b7d3a2f538980a44caeed475cd1d24d15833d2",
-      "offline": "sha256:94a3fc4e4b38e3141a90d80013ca256012b8a3594a0be5c05373679bbd53abf2",
+      "web": "sha256:71813f95c66f39ddff055f6accd34950ced3abdb92d735eac0886cd67c58fcfb",
+      "offline": "sha256:35cfeacc273f18ac1d3a97125655c675f520b21cd953a994ef116b3ed32adef8",
       "migrate": "sha256:8ab3ceeebbacae70e9529a3ff217b6f44ba97cf8178ad095de24bd5402feb673",
       "postgres": "sha256:1f02b99badcfa0b2ca3130da1b29d2843efd4556a7631b7594cced3998cc9069"
     },
     "arm64": {
-      "api": "sha256:5953fb26a4fc95dc1f80f561c585fd34bcb3e84aa1ed9f79ccff8602b3eb3f4d",
-      "executor": "sha256:0c97a4d69943d1cd9dbc2f283d05bfa96c0f15fb5da88ff5b9f93633eaff348f",
+      "api": "sha256:4c65e021089dd19fc2aa76674f5188599235746e7acc5f79dbc4b9c2a5595200",
+      "executor": "sha256:e6d7d44f383c883a9c382c3a67513fa6f06863827e32e43611f2d61a9a87e680",
       "ontology": "sha256:6fd4b0bb82c91f1f5ad0f5653a7db50c121b2893ed5fa2cc04691eda98a49ffb",
-      "web": "sha256:7022bf9a3f4928a249d0e2595d173645f6b03cd1227fcb302e5d5646d310f7b7",
-      "offline": "sha256:25a1484aef43778daf876c3476abcbe61ac0a1ef1abfe2bb3ec8f2c9ebdc145a",
+      "web": "sha256:d8441814670b93d5752dbe3bfbe6e9219745b6efe22dd5dde5a2a75c92a32b10",
+      "offline": "sha256:b5f11bb0177b5694757a47c5e325df06750750d2cbe0781af7d792ecb8ccdd1e",
       "migrate": "sha256:9869b0a5d7338b75ce03319b51412fff7e98146a378f51389288fe6225403701",
       "postgres": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
     }
