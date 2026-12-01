@@ -1,10 +1,14 @@
-> 默认更新入口已包含离线建模分支功能。原目录运行update脚本，沿用原.env、项目名和数据卷。源码分支无需手动切换。
-
 # Semra_Deploy
 
 **本体驱动的智能数据分析平台 · 标准容器镜像部署**
 
 提供自然语言查询、智能关联发现与跨数据源分析，通过容器镜像交付，不绑定特定操作系统或容器品牌。这里提供部署清单、安装与更新入口。应用实现以编译镜像发布到本仓库 Releases，仓库不包含业务源码，也不在演示电脑上编译应用。运行界面沿用 Semora 品牌。
+
+## 当前推荐版本
+
+**独立部署推荐 [v0.1.7](https://github.com/EatingsoilLang/Semra_Deploy/releases/tag/v0.1.7)**，支持 Linux AMD64、ARM64 Docker 引擎。已有本仓库的 **v0.1.6 独立部署**可直接在原目录执行更新脚本，沿用原 `.env`、Compose 项目名及数据卷。更新命令见[日常启动、停止与更新](#日常启动停止与更新)。
+
+**首次安装 CheersAI + WeKnora** 可使用原 [v0.1.7 联合离线包](https://github.com/EatingsoilLang/Semra_Deploy/releases/tag/v0.1.7-weknora-amd64)，适用 Linux AMD64 Docker 引擎。已安装联合包的用户按原交付渠道的联合部署升级说明操作。
 
 ## 镜像如何匹配电脑
 
@@ -80,6 +84,12 @@ docker compose logs --tail 100 api executor
 ```
 
 更新到发布方提供的新版本：Windows 执行 `powershell -ExecutionPolicy Bypass -File .\update.ps1`；macOS / Linux 执行 `sh ./update.sh`。更新会拉取最新部署清单，下载并核验对应镜像；不会删除数据卷。更新前应备份 `.env` 及 Docker 数据卷，数据库迁移不保证可由旧版本自动回退。
+
+### 累计升级规则
+
+- 新版本包含此前的应用变更和所需迁移，从首页标明的起始版本可直接升级，跳过中间版本。
+- 首页仅展示一个当前推荐版本，并标明可直升的起始版本和支持架构。历史版本在 Releases 中查找。更新前请核对现有部署类型及对应发布说明。
+- 联合部署的 CheersAI 升级包继续使用原 WeKnora。WeKnora 有版本变更时，按联合部署发布说明核对兼容版本和操作步骤。
 
 ## 交付内容
 
